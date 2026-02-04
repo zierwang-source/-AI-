@@ -1,0 +1,399 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Microsoft YaHei', Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+    color: #333;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+h1 {
+    text-align: center;
+    color: #667eea;
+    margin-bottom: 30px;
+    font-size: 2.5em;
+}
+
+h2 {
+    color: #555;
+    margin-bottom: 15px;
+    font-size: 1.5em;
+    border-bottom: 2px solid #667eea;
+    padding-bottom: 10px;
+}
+
+/* 连接服务器区域 */
+.connection-section {
+    margin-bottom: 30px;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 10px;
+}
+
+.connection-info {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.label {
+    font-weight: bold;
+    color: #555;
+}
+
+.value {
+    color: #333;
+}
+
+.status {
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.9em;
+}
+
+.status.connected {
+    background: #28a745;
+    color: white;
+}
+
+.status.disconnected {
+    background: #dc3545;
+    color: white;
+}
+
+/* 游戏手柄区域 */
+.gamepad-section {
+    margin-bottom: 30px;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 10px;
+}
+
+.gamepad-container {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 60px 40px 40px 40px;
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+    border-radius: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    min-height: 450px;
+}
+
+/* 左侧控制区 */
+.left-pad {
+    position: absolute;
+    left: 80px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.button-row {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+/* 右侧控制区 */
+.right-pad {
+    position: absolute;
+    right: 80px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px; /* 避免与右上角按钮重叠 */
+}
+
+/* 右上角按钮 */
+.top-right-btn {
+    position: absolute;
+    right: 40px;
+    top: 20px;
+    z-index: 10;
+}
+
+/* 游戏手柄按钮样式 */
+.gamepad-btn {
+    width: 100px;
+    height: 100px;
+    border: none;
+    border-radius: 15px;
+    font-size: 1.2em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    position: relative;
+    user-select: none;
+}
+
+.gamepad-btn:active {
+    transform: translateY(3px) scale(0.95);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.gamepad-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.key-label {
+    font-size: 1.8em;
+    font-weight: bold;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.action-label {
+    font-size: 0.7em;
+    color: rgba(255, 255, 255, 0.9);
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* 小车控制按钮颜色 */
+.btn-up {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+}
+
+.btn-up:hover:not(:disabled) {
+    background: linear-gradient(135deg, #218838 0%, #1ea080 100%);
+}
+
+.btn-down {
+    background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+}
+
+.btn-down:hover:not(:disabled) {
+    background: linear-gradient(135deg, #c82333 0%, #bd2130 100%);
+}
+
+.btn-left {
+    background: linear-gradient(135deg, #ffc107 0%, #ff9800 100%);
+}
+
+.btn-left:hover:not(:disabled) {
+    background: linear-gradient(135deg, #e0a800 0%, #e68900 100%);
+}
+
+.btn-right {
+    background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+}
+
+.btn-right:hover:not(:disabled) {
+    background: linear-gradient(135deg, #138496 0%, #117a8b 100%);
+}
+
+/* 机械臂关节按钮颜色 */
+.btn-joint {
+    background: linear-gradient(135deg, #6f42c1 0%, #5a32a3 100%);
+}
+
+.btn-joint:hover:not(:disabled) {
+    background: linear-gradient(135deg, #5a32a3 0%, #4a2a8a 100%);
+}
+
+/* 特殊按钮（G键） */
+.btn-special {
+    background: linear-gradient(135deg, #e83e8c 0%, #d91a72 100%);
+    width: 80px;
+    height: 80px;
+}
+
+.btn-special:hover:not(:disabled) {
+    background: linear-gradient(135deg, #d91a72 0%, #c2185b 100%);
+}
+
+/* 按钮按下状态 */
+.gamepad-btn.active {
+    transform: translateY(3px) scale(0.95);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    opacity: 0.8;
+}
+
+/* 控制提示 */
+.control-hint {
+    margin-top: 20px;
+    text-align: center;
+    color: #666;
+    font-size: 0.9em;
+}
+
+/* 关节位置显示区域 */
+.joint-status-section {
+    margin-bottom: 30px;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 10px;
+}
+
+.joint-positions {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.joint-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 20px;
+    background: white;
+    border-radius: 8px;
+    border: 2px solid #dee2e6;
+    min-width: 120px;
+}
+
+.joint-label {
+    font-weight: bold;
+    color: #555;
+}
+
+.joint-value {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #667eea;
+    font-family: 'Courier New', monospace;
+}
+
+/* 状态显示区域 */
+.status-section {
+    margin-bottom: 30px;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 10px;
+}
+
+.status-display {
+    padding: 15px;
+    background: white;
+    border-radius: 8px;
+    min-height: 60px;
+    border: 2px solid #dee2e6;
+}
+
+.status-display p {
+    margin: 0;
+    color: #333;
+    font-size: 1em;
+}
+
+/* 按钮样式 */
+.btn {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 25px;
+    font-size: 1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    background: #667eea;
+    color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: #5568d3;
+}
+
+.btn-secondary {
+    background: #6c757d;
+    color: white;
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background: #5a6268;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .gamepad-container {
+        padding: 50px 20px 20px 20px;
+        min-height: 350px;
+    }
+    
+    .gamepad-btn {
+        width: 70px;
+        height: 70px;
+        font-size: 1em;
+    }
+    
+    .btn-special {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .left-pad {
+        left: 20px;
+    }
+    
+    .right-pad {
+        right: 20px;
+        margin-top: 30px;
+    }
+    
+    .top-right-btn {
+        right: 20px;
+        top: 10px;
+    }
+    
+    .joint-positions {
+        gap: 15px;
+    }
+    
+    .joint-item {
+        min-width: 100px;
+        padding: 8px 15px;
+    }
+}
+

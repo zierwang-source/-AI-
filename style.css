@@ -1,0 +1,344 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Microsoft YaHei', Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+    color: #333;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+h1 {
+    text-align: center;
+    color: #667eea;
+    margin-bottom: 30px;
+    font-size: 2.5em;
+}
+
+h2 {
+    color: #555;
+    margin-bottom: 15px;
+    font-size: 1.5em;
+    border-bottom: 2px solid #667eea;
+    padding-bottom: 10px;
+}
+
+/* 连接服务器区域 */
+.connection-section {
+    margin-bottom: 30px;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 10px;
+}
+
+.connection-info {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.label {
+    font-weight: bold;
+    color: #555;
+}
+
+.value {
+    color: #333;
+}
+
+.status {
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.9em;
+}
+
+.status.connected {
+    background: #28a745;
+    color: white;
+}
+
+.status.disconnected {
+    background: #dc3545;
+    color: white;
+}
+
+/* 视频展示区域 */
+.video-section {
+    margin-bottom: 30px;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 10px;
+}
+
+.video-container {
+    position: relative;
+    display: inline-block;
+    border: 3px solid #667eea;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #000;
+    margin-bottom: 15px;
+}
+
+#videoCanvas {
+    display: block;
+    cursor: crosshair;
+}
+
+.video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* 默认不拦截事件，但子元素可以 */
+    z-index: 10;
+}
+
+.video-controls {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+/* 控制按钮区域 */
+.control-section {
+    margin-bottom: 30px;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 10px;
+}
+
+.control-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+/* 目标选择区域 */
+.selection-section {
+    margin-bottom: 30px;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 10px;
+}
+
+.selection-hint {
+    margin-top: 15px;
+    padding: 10px;
+    background: #e7f3ff;
+    border-radius: 5px;
+    border-left: 4px solid #667eea;
+}
+
+.selection-hint p {
+    margin: 0;
+    color: #555;
+    font-size: 0.9em;
+}
+
+/* 目标选择倒计时 */
+.selection-timer {
+    margin-top: 15px;
+    padding: 15px;
+    background: linear-gradient(135deg, #ffc107 0%, #ff9800 100%);
+    border-radius: 8px;
+    border-left: 4px solid #ff6f00;
+    animation: pulse 2s infinite;
+}
+
+.selection-timer .timer-text {
+    margin: 0;
+    color: #fff;
+    font-size: 1em;
+    font-weight: bold;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.timer-icon {
+    font-size: 1.2em;
+}
+
+#timerCountdown {
+    font-size: 1.3em;
+    font-weight: bold;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.3);
+    padding: 4px 12px;
+    border-radius: 20px;
+    min-width: 40px;
+    display: inline-block;
+    text-align: center;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(255, 193, 7, 0.7);
+    }
+    50% {
+        box-shadow: 0 0 0 10px rgba(255, 193, 7, 0);
+    }
+}
+
+.selection-info {
+    margin-bottom: 15px;
+}
+
+.selection-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+/* 按钮样式 */
+.btn {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 25px;
+    font-size: 1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    background: #667eea;
+    color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: #5568d3;
+}
+
+.btn-success {
+    background: #28a745;
+    color: white;
+}
+
+.btn-success:hover:not(:disabled) {
+    background: #218838;
+}
+
+.btn-danger {
+    background: #dc3545;
+    color: white;
+}
+
+.btn-danger:hover:not(:disabled) {
+    background: #c82333;
+}
+
+.btn-warning {
+    background: #ffc107;
+    color: #333;
+}
+
+.btn-warning:hover:not(:disabled) {
+    background: #e0a800;
+}
+
+/* 目标框样式 */
+.target-box {
+    position: absolute;
+    border: 2px solid #ff4444;
+    background: rgba(255, 0, 0, 0.1);
+    pointer-events: auto !important; /* 确保可以接收点击事件 */
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-sizing: border-box;
+    z-index: 11;
+}
+
+.target-box:hover {
+    border-color: #00ff00 !important; /* 绿色边框提示可点击 */
+    background: rgba(0, 255, 0, 0.15);
+    box-shadow: 0 0 15px rgba(0, 255, 0, 0.6);
+    transform: scale(1.02);
+}
+
+.target-box.selected {
+    background: rgba(255, 255, 0, 0.3);
+    border-color: #ffaa00 !important; /* 选中时保持黄色边框，优先级高于hover */
+    border-width: 3px;
+    z-index: 10;
+    box-shadow: 0 0 20px rgba(255, 170, 0, 0.8);
+}
+
+.target-box.selected:hover {
+    border-color: #ffaa00 !important; /* 选中时悬停也保持黄色边框 */
+}
+
+.target-label {
+    position: absolute;
+    top: -25px;
+    left: 0;
+    background: rgba(255, 0, 0, 0.8);
+    color: white;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+    pointer-events: none;
+}
+
+.target-box.selected .target-label {
+    background: rgba(255, 170, 0, 0.9);
+}
+
+/* 检测指示灯样式 */
+.detection-indicator {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #dc3545; /* 红色 */
+    border: 2px solid #fff;
+    box-shadow: 0 0 8px rgba(220, 53, 69, 0.6);
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+.detection-indicator.active {
+    background: #28a745; /* 绿色 */
+    box-shadow: 0 0 12px rgba(40, 167, 69, 0.8);
+}
+

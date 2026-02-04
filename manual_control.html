@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>手动控制</title>
+    <link rel="stylesheet" href="manual_control.css">
+</head>
+<body>
+    <div class="container">
+        <h1>手动控制</h1>
+        
+        <!-- 连接服务器区域 -->
+        <div class="connection-section">
+            <h2>服务器连接</h2>
+            <div class="connection-info">
+                <div class="info-item">
+                    <span class="label">Host:</span>
+                    <span class="value">192.168.211.37</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">连接状态:</span>
+                    <span id="connectionStatus" class="status disconnected">未连接</span>
+                </div>
+            </div>
+            <button id="connectBtn" class="btn btn-primary">连接服务器</button>
+            <a href="index.html" class="btn btn-secondary" style="text-decoration: none; display: inline-block; margin-left: 10px;">返回主页</a>
+        </div>
+
+        <!-- 游戏手柄控制区域 -->
+        <div class="gamepad-section">
+            <h2>游戏手柄控制</h2>
+            <div class="gamepad-container">
+                <!-- 左侧：小车控制（WSAD） -->
+                <div class="left-pad">
+                    <div class="button-row">
+                        <button id="btnW" class="gamepad-btn btn-up" data-key="W" data-action="forward">
+                            <span class="key-label">W</span>
+                            <span class="action-label">前进</span>
+                        </button>
+                    </div>
+                    <div class="button-row">
+                        <button id="btnA" class="gamepad-btn btn-left" data-key="A" data-action="left">
+                            <span class="key-label">A</span>
+                            <span class="action-label">左转</span>
+                        </button>
+                        <button id="btnS" class="gamepad-btn btn-down" data-key="S" data-action="backward">
+                            <span class="key-label">S</span>
+                            <span class="action-label">后退</span>
+                        </button>
+                        <button id="btnD" class="gamepad-btn btn-right" data-key="D" data-action="right">
+                            <span class="key-label">D</span>
+                            <span class="action-label">右转</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 右侧：机械臂控制（1234） -->
+                <div class="right-pad">
+                    <div class="button-row">
+                        <button id="btn1" class="gamepad-btn btn-joint" data-key="1" data-action="joint1">
+                            <span class="key-label">1</span>
+                            <span class="action-label">关节1</span>
+                        </button>
+                        <button id="btn2" class="gamepad-btn btn-joint" data-key="2" data-action="joint2">
+                            <span class="key-label">2</span>
+                            <span class="action-label">关节2</span>
+                        </button>
+                    </div>
+                    <div class="button-row">
+                        <button id="btn3" class="gamepad-btn btn-joint" data-key="3" data-action="joint3">
+                            <span class="key-label">3</span>
+                            <span class="action-label">关节3</span>
+                        </button>
+                        <button id="btn4" class="gamepad-btn btn-joint" data-key="4" data-action="joint4">
+                            <span class="key-label">4</span>
+                            <span class="action-label">关节4</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 右上角：G键控制 -->
+                <div class="top-right-btn">
+                    <button id="btnG" class="gamepad-btn btn-special" data-key="G" data-action="joint5">
+                        <span class="key-label">G</span>
+                        <span class="action-label">关节5</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="control-hint">
+                <p>提示：可以使用键盘按键（W/A/S/D/1/2/3/4/G）或点击按钮进行控制</p>
+                <p>机械臂控制：单独按按键为正向移动，按住Ctrl+按键为反向移动</p>
+            </div>
+        </div>
+
+        <!-- 关节位置显示区域 -->
+        <div class="joint-status-section">
+            <h2>关节位置</h2>
+            <div class="joint-positions">
+                <div class="joint-item">
+                    <span class="joint-label">关节1:</span>
+                    <span id="joint1Pos" class="joint-value">500</span>
+                </div>
+                <div class="joint-item">
+                    <span class="joint-label">关节2:</span>
+                    <span id="joint2Pos" class="joint-value">500</span>
+                </div>
+                <div class="joint-item">
+                    <span class="joint-label">关节3:</span>
+                    <span id="joint3Pos" class="joint-value">500</span>
+                </div>
+                <div class="joint-item">
+                    <span class="joint-label">关节4:</span>
+                    <span id="joint4Pos" class="joint-value">500</span>
+                </div>
+                <div class="joint-item">
+                    <span class="joint-label">关节5:</span>
+                    <span id="joint5Pos" class="joint-value">500</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 状态显示区域 -->
+        <div class="status-section">
+            <h2>控制状态</h2>
+            <div id="statusDisplay" class="status-display">
+                <p>等待连接...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="manual_control.js"></script>
+</body>
+</html>
+

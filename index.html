@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>远程机器人控制系统</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>远程机器人控制系统</h1>
+        
+        <!-- 连接服务器区域 -->
+        <div class="connection-section">
+            <h2>服务器连接</h2>
+            <div class="connection-info">
+                <div class="info-item">
+                    <span class="label">Host:</span>
+                    <span class="value">192.168.211.37</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">User:</span>
+                    <span class="value">ubuntu</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">连接状态:</span>
+                    <span id="connectionStatus" class="status disconnected">未连接</span>
+                </div>
+            </div>
+            <button id="connectBtn" class="btn btn-primary">连接服务器</button>
+        </div>
+
+        <!-- 视频展示区域 -->
+        <div class="video-section">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                <h2 style="margin: 0;">视频展示</h2>
+                <button id="sendLocationBtn" class="btn btn-primary" disabled>发送指定地点</button>
+            </div>
+            <div style="margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                <button id="modeSwitchBtn" class="btn btn-info">自动搜索模式</button>
+                <div id="detectionIndicator" class="detection-indicator"></div>
+                <div id="mousePressIndicator" class="detection-indicator"></div>
+            </div>
+            <div class="video-container">
+                <canvas id="videoCanvas" width="640" height="480"></canvas>
+                <div id="videoOverlay" class="video-overlay"></div>
+            </div>
+            <div class="video-controls">
+                <button id="startCameraBtn" class="btn btn-success" disabled>启动摄像头</button>
+                <button id="stopCameraBtn" class="btn btn-danger" disabled>停止摄像头</button>
+            </div>
+            <div class="video-controls" style="margin-top: 10px;">
+                <button id="sendBallUVBtn" class="btn btn-primary" disabled>发送球头UV坐标</button>
+            </div>
+        </div>
+
+        <!-- 控制按钮区域 -->
+        <div class="control-section">
+            <h2>任务控制</h2>
+            <div class="control-buttons">
+                <button id="startBtn" class="btn btn-success" disabled>启动</button>
+                <button id="stopBtn" class="btn btn-danger" disabled>停止</button>
+                <button id="closeTerminalsBtn" class="btn btn-warning" disabled>关闭所有终端</button>
+                <a href="manual_control.html" class="btn btn-primary" style="text-decoration: none; display: inline-block;">手动控制</a>
+            </div>
+        </div>
+
+        <!-- 目标选择区域 -->
+        <div class="selection-section">
+            <h2>目标选择</h2>
+            <div class="selection-info">
+                <div class="info-item">
+                    <span class="label">已选目标:</span>
+                    <span id="selectedTarget" class="value">无</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">检测到的目标数:</span>
+                    <span id="detectionCount" class="value">0</span>
+                </div>
+            </div>
+            <div class="selection-hint">
+                <p>提示：点击视频中的目标框即可选择目标</p>
+            </div>
+            <div id="selectionTimer" class="selection-timer" style="display: none;">
+                <p class="timer-text">
+                    <span class="timer-icon">⏰</span>
+                    <span id="timerCountdown">10</span> 秒内请选择目标，否则将自动选择最近的目标
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
